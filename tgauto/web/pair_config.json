@@ -1,0 +1,42 @@
+{
+  "enabled": false,
+  "betOE": 500.0,
+  "betCombo": 250.0,
+  "mode": "kill",
+  "picks": [],
+  "algo": "streak",
+  "chase": {
+    "enabled": false,
+    "factor": 2.0,
+    "maxLevel": 5,
+    "maxStake": 0.0,
+    "resetOnHit": true
+  },
+  "state": {
+    "status": "manual_stopped",
+    "level": 0,
+    "bets": 1,
+    "lose": 0,
+    "totalBet": 3000.0,
+    "profit": 1000.0,
+    "histProfit": 1000.0,
+    "hits": 2,
+    "lastBet": null,
+    "lastResult": {
+      "issue": "3492014",
+      "sum": 18,
+      "win": true,
+      "hit": [
+        "大双"
+      ],
+      "profit": 1000.0,
+      "ts": 1791554668,
+      "level": 0,
+      "betText": "大双/250 单/500",
+      "amount": 750.0,
+      "killed": "小双"
+    },
+    "startedAt": 1791546753
+  },
+  "perBet": 500.0
+}

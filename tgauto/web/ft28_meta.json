@@ -1,0 +1,76 @@
+{
+ "code": 200,
+ "message": "success",
+ "data": {
+  "baseAmount": 10,
+  "modules": [
+   {
+    "id": "regular",
+    "name": "常规投注"
+   },
+   {
+    "id": "ball_bet",
+    "name": "球类策略"
+   },
+   {
+    "id": "rule_engine",
+    "name": "规则策略"
+   },
+   {
+    "id": "rule_pool",
+    "name": "多规则模式"
+   },
+   {
+    "id": "mean_strategy",
+    "name": "均值策略"
+   },
+   {
+    "id": "missing_chase",
+    "name": "遗漏追号"
+   },
+   {
+    "id": "chase_number",
+    "name": "追号计划"
+   },
+   {
+    "id": "follow_draw",
+    "name": "跟开模式"
+   },
+   {
+    "id": "plan_hall",
+    "name": "计划任务"
+   },
+   {
+    "id": "algorithm_hall",
+    "name": "算法大厅"
+   },
+   {
+    "id": "corr_chase",
+    "name": "关联追号"
+   },
+   {
+    "id": "dragon_catcher",
+    "name": "长龙捕手"
+   }
+  ],
+  "oddsPresets": [
+   {
+    "key": "wangpan",
+    "label": "网盘"
+   },
+   {
+    "key": "x217",
+    "label": "2.17"
+   },
+   {
+    "key": "x284",
+    "label": "2.84"
+   },
+   {
+    "key": "x32",
+    "label": "3.2"
+   }
+  ]
+ },
+ "_status": 200
+}

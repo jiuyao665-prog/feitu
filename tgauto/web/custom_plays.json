@@ -1,0 +1,82 @@
+{
+  "mode": "builtin",
+  "enabled": false,
+  "selected": "cp179153468984600001",
+  "plays": [
+    {
+      "id": "cp179153468984600001",
+      "name": "我的策略",
+      "amount": 100.0,
+      "enabled": false,
+      "kind": "ballnum",
+      "items": [
+        {
+          "content": "B0",
+          "amount": 100.0
+        },
+        {
+          "content": "B2",
+          "amount": 100.0
+        },
+        {
+          "content": "B3",
+          "amount": 100.0
+        },
+        {
+          "content": "B4",
+          "amount": 100.0
+        },
+        {
+          "content": "B6",
+          "amount": 100.0
+        },
+        {
+          "content": "B8",
+          "amount": 100.0
+        },
+        {
+          "content": "B9",
+          "amount": 100.0
+        }
+      ],
+      "chase": {
+        "enabled": false,
+        "mode": "custom",
+        "levels": [],
+        "value": 2.0,
+        "triggerLose": 1,
+        "maxLose": 11,
+        "maxStake": 0
+      },
+      "source": {
+        "type": "rkill",
+        "series": "b_kill",
+        "position": "b_kill_3",
+        "filter": "rate"
+      },
+      "resolved": {
+        "ok": true,
+        "planName": "随机杀号",
+        "prediction": "157",
+        "awardRate": 69.0,
+        "curLg": 0,
+        "curLz": 1,
+        "histMaxLz": 4,
+        "label": "B球杀3码",
+        "series": "b_kill",
+        "position": "b_kill_3",
+        "filter": "rate",
+        "note": "杀 1,5,7 → B 位不下 1,5,7，覆盖 0234689（7 码）",
+        "type": "rkill"
+      },
+      "state": {
+        "lose": 0,
+        "level": 0,
+        "cum": 0.0
+      },
+      "lastBet": null,
+      "createdAt": 1791534689,
+      "updatedAt": 1791534689
+    }
+  ]
+}

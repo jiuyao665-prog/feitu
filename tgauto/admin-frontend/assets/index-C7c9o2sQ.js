@@ -1,0 +1,1 @@
+import{_ as e}from"./_plugin-vue_export-helper-BCo6x5W8.js";import{v as n,c as r,f as s}from"./index-Wu_B9x9I.js";const t={class:"page-content"};const o=e({},[["render",function(e,o){return n(),r("div",t,[...o[0]||(o[0]=[s("h1",null,"菜单-3-1",-1)])])}]]);export{o as default};

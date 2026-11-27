@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "windows": [
+    {
+      "start": "2026-11-14 00:00",
+      "end": "2026-11-14 23:59",
+      "days": 1,
+      "label": "今日免费",
+      "enabled": true
+    },
+    {
+      "start": "2026-11-14 00:00",
+      "end": "2026-11-15 23:59",
+      "days": 1,
+      "label": "今日免费",
+      "enabled": true
+    }
+  ],
+  "weekendFree": true,
+  "weekendLabel": "周末免费",
+  "weekendDays": 1
+}

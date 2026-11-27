@@ -1,0 +1,1 @@
+import{n as a,s,b as t,d$ as n}from"./index-DAU1VI_G.js";const u=t(),o=()=>{var t,o;const r=a(),{isFrontendMode:e}=n(),{info:i}=s(u),l=null!=(o=null==(t=i.value)?void 0:t.buttons)?o:[],d=Array.isArray(r.meta.authList)?r.meta.authList:[];return{hasAuth:a=>e.value?l.includes(a):d.some(s=>(null==s?void 0:s.authMark)===a)}};export{o as u};

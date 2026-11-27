@@ -1,0 +1,20 @@
+{
+  "enabled": false,
+  "tasks": [
+    {
+      "id": 1,
+      "name": "任务1",
+      "enabled": false,
+      "group": "https://t.me/cnad198",
+      "user": "@Qingshan28",
+      "user_id": "2090504877",
+      "mode": "ratio",
+      "ratio": 100,
+      "maxAmount": 0,
+      "minAmount": 0,
+      "target": "",
+      "balanceCheck": "off"
+    }
+  ],
+  "updated_at": 1791403391.448311
+}

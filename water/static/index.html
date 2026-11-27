@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>AI 水群</title>
+<script src="tg.js?v=__VER__"></script>
+<style>
+:root{
+  --bg:#08090b;--sf:#101216;--sf2:#16191e;--rs:#1b1f25;
+  --ln:#23262c;--ln2:#3b414a;
+  --ink:#e9edf1;--mu:#9aa4ae;--fa:#6b7580;
+  --ac:#7fa3d1;--acd:rgba(127,163,209,.16);
+  --ok:#82c39c;--wn:#d2b878;--bd:#cd8f8f;
+  --gr:linear-gradient(120deg,#f2f5f8,#c3cad2);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  background:radial-gradient(900px 420px at 78% -12%,rgba(127,163,209,.055),transparent 60%),var(--bg)}
+
+.topbar{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;
+  gap:10px;padding:0 14px;background:rgba(8,9,11,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ln)}
+.topbar b{font-size:15px;font-weight:600;flex:1;display:flex;align-items:center;gap:8px}
+.topbar b i{width:6px;height:6px;border-radius:50%;background:var(--fa)}
+.topbar b i.on{background:var(--ok);box-shadow:0 0 10px rgba(130,195,156,.8)}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--sf2);
+  color:var(--mu);border:1px solid var(--ln);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:rgba(130,195,156,.32);background:rgba(130,195,156,.09)}
+.pill.bad{color:var(--bd);border-color:rgba(205,143,143,.32);background:rgba(205,143,143,.09)}
+
+.wrap{padding:14px 13px 20px;max-width:620px;margin:0 auto}
+
+.card{background:linear-gradient(180deg,var(--sf2),var(--sf));
+  border:1px solid var(--ln);border-radius:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.045) inset,0 8px 24px -18px rgba(0,0,0,.5);
+  margin-bottom:11px;overflow:hidden}
+.card-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;
+  border-bottom:1px solid var(--ln);background:rgba(255,255,255,.012)}
+.card-hd h3{margin:0;font-size:13px;font-weight:600;flex:1}
+.card-hd span{font-size:11px;color:var(--fa);font-weight:400}
+.card-bd{padding:14px}
+
+.fg{display:block;margin-bottom:12px}
+.fg:last-child{margin-bottom:0}
+.fg>span{display:block;font-size:12px;color:var(--mu);margin-bottom:6px}
+input,select,textarea{width:100%;background:#0e1114;border:1px solid var(--ln);
+  color:var(--ink);border-radius:8px;padding:10px 12px;font-size:14px;
+  font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);
+  box-shadow:0 0 0 2px rgba(127,163,209,.45)}
+input::placeholder,textarea::placeholder{color:var(--fa)}
+textarea{min-height:70px;resize:vertical;line-height:1.6}
+select{appearance:none;padding-right:32px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7580' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center #0e1114}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--ln2);border-radius:8px;padding:10px 15px;
+  font-size:13.5px;font-weight:500;font-family:inherit;color:var(--ink);
+  background:var(--rs);cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.pri{background:var(--gr);color:#15181c;border-color:transparent;font-weight:600}
+.btn.ok{background:rgba(130,195,156,.14);color:var(--ok);border-color:rgba(130,195,156,.32)}
+.btn.bad{background:rgba(205,143,143,.14);color:var(--bd);border-color:rgba(205,143,143,.32)}
+.btn.full{width:100%}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:6px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row .btn{flex:1}
+
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat>div{background:#0d0f12;border:1px solid var(--ln);border-radius:8px;
+  padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11px;color:var(--fa);margin-top:2px}
+
+.chk{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.chk:last-child{border-bottom:none}
+.chk:first-child{padding-top:0}
+.chk .ic{width:18px;height:18px;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  background:var(--sf2);border:1px solid var(--ln2);color:var(--fa)}
+.chk .ic.ok{background:rgba(130,195,156,.15);border-color:rgba(130,195,156,.4);color:var(--ok)}
+.chk .tx{flex:1;font-size:13.5px}
+.chk .tx small{display:block;font-size:11.5px;color:var(--fa);margin-top:1px}
+
+.glist{max-height:340px;overflow-y:auto;margin:0 -4px}
+.gitem{display:flex;align-items:center;gap:10px;padding:9px 4px;
+  border-bottom:1px solid var(--ln);cursor:pointer}
+.gitem:last-child{border-bottom:none}
+.gitem .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ln2);
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.gitem .cb.on{background:var(--ac);border-color:var(--ac)}
+.gitem .cb.on::after{content:"";width:4px;height:8px;
+  border:1.8px solid #0b0d10;border-top:0;border-left:0;
+  transform:rotate(42deg) translate(-1px,-1px)}
+.gitem .nm{flex:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gitem .nm small{color:var(--fa);font-size:11px;margin-left:5px}
+
+.logbox{max-height:360px;overflow-y:auto;font-size:12px;
+  font-family:ui-monospace,Menlo,monospace;line-height:1.7}
+.logline{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);
+  color:var(--mu);word-break:break-word;display:flex;gap:8px}
+.logline:last-child{border-bottom:none}
+.logline .tm{color:var(--fa);flex:0 0 auto;font-size:11px}
+.logline.send .tx{color:var(--ink)}
+.logline.error .tx{color:var(--bd)}
+.logline.warn .tx{color:var(--wn)}
+
+.hours{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.hour{padding:7px 0;text-align:center;font-size:12px;border-radius:6px;
+  background:#0e1114;border:1px solid var(--ln);color:var(--fa);
+  cursor:pointer;font-family:inherit}
+.hour.on{background:var(--acd);border-color:rgba(127,163,209,.45);color:var(--ac)}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(12,14,17,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 0 8px;background:none;border:none;font-family:inherit;
+  color:var(--fa);font-size:10.5px;cursor:pointer;position:relative}
+.tabbar .tb svg{width:20px;height:20px;stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .tb.on{color:var(--ac)}
+.tabbar .tb.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:26px;height:2px;background:var(--ac)}
+
+.pane{display:none}
+.pane.on{display:block}
+.empty{text-align:center;color:var(--fa);font-size:12.5px;padding:26px 0}
+.note{font-size:11.5px;color:var(--fa);line-height:1.65;margin-top:9px;
+  padding:9px 11px;background:rgba(127,163,209,.07);border-radius:7px;
+  border-left:2px solid rgba(127,163,209,.3)}
+.note.err{background:rgba(205,143,143,.1);border-left-color:var(--bd);color:var(--bd)}
+.note.ok{background:rgba(130,195,156,.1);border-left-color:var(--ok);color:var(--ok)}
+
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(14px);background:#151a20;color:var(--ink);
+  padding:10px 17px;border-radius:8px;font-size:13px;border:1px solid var(--ln2);
+  box-shadow:0 12px 32px -10px rgba(0,0,0,.8);opacity:0;transition:.22s;
+  pointer-events:none;z-index:99;max-width:86%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:rgba(205,143,143,.45);color:var(--bd)}
+.toast.ok{border-color:rgba(130,195,156,.45);color:var(--ok)}
+
+.model-row{display:flex;gap:8px}
+.model-row input{flex:1;cursor:pointer}
+.model-row .btn{flex:0 0 auto;min-width:64px}
+.sheet{position:fixed;inset:0;z-index:200;display:none}
+.sheet.on{display:block}
+.sheet-mask{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.sheet-body{position:absolute;left:0;right:0;bottom:0;max-height:84vh;
+  background:var(--sf2);border-radius:16px 16px 0 0;
+  border-top:1px solid var(--ln2);display:flex;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom)}
+.sheet-hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;
+  border-bottom:1px solid var(--ln)}
+.sheet-hd h4{margin:0;font-size:14.5px;font-weight:600;flex:1}
+.sheet-search{padding:10px 16px}
+.sheet-list{flex:1;overflow-y:auto;padding:0 16px 8px;min-height:120px}
+.mitem{padding:11px 10px;border-bottom:1px solid var(--ln);cursor:pointer;
+  font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mitem.on{background:var(--acd);color:var(--ac)}
+.mitem.on::after{content:" ✓";float:right}
+.sheet-ft{display:flex;align-items:center;gap:10px;padding:11px 16px 14px;
+  border-top:1px solid var(--ln);background:var(--sf2)}
+.sheet-ft .hint{flex:1;font-size:11.5px;color:var(--fa)}
+/* ===== 区号下拉（全球 250 条，来自主站 cc_list） ===== */
+.cc-pick{position:relative;flex:0 0 auto}
+.cc-pick__btn{display:flex;align-items:center;gap:5px;height:100%;
+  min-width:82px;padding:0 10px;background:#0e1114;
+  border:1px solid var(--ln);border-radius:8px;color:var(--ink);
+  font-size:14px;font-family:inherit;cursor:pointer;
+  font-variant-numeric:tabular-nums}
+.cc-pick__btn:active{border-color:var(--ac)}
+.cc-pick__btn svg{opacity:.55;flex:0 0 auto}
+.cc-pick__pop{position:absolute;z-index:80;top:calc(100% + 6px);left:0;
+  width:280px;max-width:calc(100vw - 50px);
+  background:#12151a;border:1px solid var(--ln2);border-radius:10px;
+  box-shadow:0 12px 28px -8px rgba(0,0,0,.8);overflow:hidden}
+.cc-pick__query{width:100%;border:0;border-bottom:1px solid var(--ln);
+  background:#0e1114;color:var(--ink);padding:10px 12px;font-size:13px;
+  outline:none;font-family:inherit}
+.cc-pick__list{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cc-pick__opt{display:flex;align-items:center;gap:8px;width:100%;
+  padding:9px 12px;background:none;border:0;color:var(--ink);
+  font-size:13px;text-align:left;cursor:pointer;font-family:inherit}
+.cc-pick__opt:hover,.cc-pick__opt:active{background:rgba(127,163,209,.14)}
+.cc-pick__opt.is-active{background:rgba(127,163,209,.2)}
+.cc-pick__code{flex:0 0 46px;color:var(--ac);font-variant-numeric:tabular-nums}
+.cc-pick__name{flex:1;color:var(--mu);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cc-pick__empty{padding:14px 12px;color:var(--fa);font-size:12px;text-align:center}
+/* ===== 多账号列表 ===== */
+.accitem{display:flex;align-items:center;gap:10px;padding:11px 12px;
+  border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;
+  background:#0e1114;cursor:pointer}
+.accitem:active{border-color:var(--ac)}
+.accitem.on{border-color:var(--ac);background:rgba(127,163,209,.09)}
+.accitem .dot{width:7px;height:7px;border-radius:50%;background:var(--fa);flex:0 0 auto}
+.accitem .dot.on{background:var(--ok);box-shadow:0 0 8px rgba(130,195,156,.75)}
+.accitem .nm{flex:1;font-size:13.5px;line-height:1.35;overflow:hidden}
+.accitem .nm small{display:block;font-size:11px;color:var(--fa);margin-top:2px}
+/* 每个账号右侧的操作按钮 */
+.accitem .accdel{flex:0 0 auto;width:26px;height:26px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--ln);border-radius:6px;
+  color:var(--fa);font-size:12px;cursor:pointer;font-family:inherit}
+.accitem .accdel:active{border-color:var(--bd);color:var(--bd);
+  background:rgba(205,143,143,.12)}
+.accitem .accrn{flex:0 0 auto;width:26px;height:26px;padding:0;margin-right:4px;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--ln);border-radius:6px;
+  color:var(--fa);font-size:12px;cursor:pointer;font-family:inherit}
+.accitem .accrn:active{border-color:var(--ac);color:var(--ac)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <b><i id="dot"></i>AI 水群</b>
+  <span class="pill" id="stPill">未启动</span>
+</div>
+
+<div class="wrap">
+  <div class="pane on" id="pane-home">
+    <div id="bootTip"></div>
+    <div class="card">
+      <div class="card-hd"><h3>运行状态</h3><span id="rtHint">—</span></div>
+      <div class="card-bd">
+        <div class="stat">
+          <div><b id="nSent">0</b><span>已发言</span></div>
+          <div><b id="nSkip">0</b><span>已跳过</span></div>
+          <div><b id="nTok">0</b><span>Token</span></div>
+        </div>
+        <div class="row">
+          <button class="btn ok" id="bStart">启动</button>
+          <button class="btn bad" id="bStop">停止</button>
+        </div>
+        <div class="note" id="drawNote">开奖数据加载中…</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>配置检查</h3><span>全部完成才能启动</span></div>
+      <div class="card-bd" id="checks"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>自检</h3>
+        <button class="btn sm" id="bDiag">运行</button></div>
+      <div class="card-bd" id="diagBox">
+        <div class="empty">点「运行」检查每一环是否就绪，并能看出卡在哪一步</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-ai">
+    <div class="card">
+      <div class="card-hd"><h3>AI 接口</h3><span>密钥加密存储</span></div>
+      <div class="card-bd">
+        <label class="fg"><span>服务商类型</span>
+          <select id="aiPreset"></select>
+        </label>
+        <div class="note" id="presetHint" style="margin-top:0;margin-bottom:12px"></div>
+        <label class="fg"><span>接口地址</span>
+          <input id="aiBase" placeholder="https://api.deepseek.com/v1" autocomplete="off">
+        </label>
+        <div class="fg">
+          <span>模型</span>
+          <div class="model-row">
+            <input id="aiModel" placeholder="点右侧选择" readonly>
+            <button class="btn sm" id="bPickModel" type="button">选择</button>
+          </div>
+        </div>
+        <label class="fg"><span>API Key</span>
+          <input id="aiKey" type="password" placeholder="sk-..." autocomplete="off">
+        </label>
+        <div class="note" id="keyNote">尚未配置</div>
+        <div class="row">
+          <button class="btn" id="bTest">测试连接</button>
+          <button class="btn pri" id="bSaveAi">保存</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn full" id="bPreview">预览 AI 会说什么</button>
+        </div>
+        <div class="note" id="previewNote" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-tg">
+    <div class="card">
+      <div class="card-hd"><h3>TG 账号</h3>
+        <span class="pill" id="tgPill">未绑定</span></div>
+      <div class="card-bd">
+        <!-- 已绑定：显示账号信息 + 解绑 -->
+        <div id="tgBound" style="display:none">
+          <div class="chk"><span class="ic ok">✓</span>
+            <div class="tx">已绑定 <small id="boundPhone">—</small></div></div>
+          <div class="note" id="boundName" style="margin-top:8px"></div>
+          <div class="row"><button class="btn bad full" id="bUnbind">解除绑定</button></div>
+        </div>
+
+        <!-- 未绑定：绑定表单（区号 + 号码） -->
+        <div id="tgForm">
+          <span class="fg" style="display:block"><span>手机号</span></span>
+          <div style="display:flex;gap:8px;align-items:stretch">
+            <div id="cc-pick" class="cc-pick">
+              <button type="button" class="cc-pick__btn" id="cc-btn">
+                <span id="cc-label">+86</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="cc-pick__pop" id="cc-pop" hidden>
+                <input class="cc-pick__query" id="cc-query" placeholder="搜索区号或地区…"
+                       autocomplete="off">
+                <div class="cc-pick__list" id="cc-list"></div>
+              </div>
+            </div>
+            <input id="phone" placeholder="13800138000" inputmode="tel"
+                   autocomplete="off" style="flex:1">
+          </div>
+          <div class="note" style="margin-top:6px">
+            先选区号，再填号码（不用填前面的 0）。
+          </div>
+          <div class="note ok" id="phoneHint" style="margin-top:2px"></div>
+          <div class="row"><button class="btn pri full" id="bSendCode">发送验证码</button></div>
+          <div id="codeBox" style="display:none">
+            <label class="fg" style="margin-top:12px"><span>验证码</span>
+              <input id="code" placeholder="12345" inputmode="numeric">
+            </label>
+            <div class="note" id="deliveryHint" style="display:none"></div>
+            <label class="fg"><span>两步验证密码（未开启留空）</span>
+              <input id="pwd" type="password" placeholder="••••••">
+            </label>
+            <div class="row"><button class="btn ok full" id="bVerify">验证并绑定</button></div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn full" id="bResend">改用其它方式接收</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">用的是你自己的 TG 账号。绑定时手机可能收到「新设备登录」通知，属正常现象。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-groups">
+    <div class="card">
+      <div class="card-hd"><h3>目标群</h3><span id="grpHint">已选 0</span></div>
+      <div class="card-bd">
+        <button class="btn full" id="bLoadGrp">加载我的群列表</button>
+        <div class="glist" id="grpList" style="margin-top:11px">
+          <div class="empty">点击上面按钮加载</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>发言节奏</h3><span id="quotaHint">AI 自主判断</span></div>
+      <div class="card-bd">
+        <div class="note" style="margin-top:0;margin-bottom:12px">
+          AI 看群里聊什么，自己决定接不接话。这里只设两个底线。
+        </div>
+        <label class="fg"><span>每个群每天最多（条）</span>
+          <input id="maxDay" type="number" min="1" max="2000" value="100" inputmode="numeric">
+        </label>
+        <div class="note" style="margin-top:-6px;margin-bottom:12px">
+          唯一的硬上限。给得宽松，AI 才能像真人一样该说就说。
+        </div>
+        <label class="fg"><span>两条发言最少隔（秒）</span>
+          <input id="gapSec" type="number" min="0" max="600" value="120" inputmode="numeric">
+        </label>
+        <div class="note" style="margin-top:-6px;margin-bottom:12px">
+          只防连珠炮。60 秒足够，不要设太大，否则 AI 想说也说不出。
+        </div>
+        <label class="fg"><span>引用回复概率（0~1）</span>
+          <input id="quoteProb" type="number" min="0" max="1" step="0.05" value="0.3" inputmode="decimal">
+        </label>
+        <div class="note" style="margin-top:-6px;margin-bottom:12px">
+          真人只有 33% 的消息是引用回复。设 0.3 左右最自然；填 0 = 从不引用，1 = 每条都引用（很假）。
+        </div>
+        <div class="fg"><span>静默时段（北京时间，点选则不发言）</span>
+          <div class="hours" id="hours"></div>
+          <div class="note" style="margin-top:6px">默认全不选 = 24 小时都可聊</div>
+        </div>
+        <div class="row"><button class="btn pri full" id="bSaveCfg">保存设置</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="pane-logs">
+    <div class="card">
+      <div class="card-hd"><h3>运行日志</h3>
+        <button class="btn sm" id="bClearLog">清空</button></div>
+      <div class="card-bd">
+        <div class="row" id="logFilter" style="flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          <button class="btn sm on" data-k="">全部</button>
+          <button class="btn sm" data-k="send">已发送</button>
+          <button class="btn sm" data-k="gate">被拦截</button>
+          <button class="btn sm" data-k="skip">AI跳过</button>
+          <button class="btn sm" data-k="error">错误</button>
+          <button class="btn sm" data-k="warn">警告</button>
+          <button class="btn sm" data-k="info">信息</button>
+        </div>
+        <div class="logbox" id="logBox"><div class="empty">暂无日志</div></div>
+        <div class="row"><button class="btn full" id="bRefreshLog">刷新</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar" id="tabbar">
+  <button class="tb on" data-p="home">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    控制台</button>
+  <button class="tb" data-p="ai">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+    AI</button>
+  <button class="tb" data-p="tg">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+    TG 账号</button>
+  <button class="tb" data-p="groups">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c3 .2 5.5 2.1 5.5 5"/></svg>
+    群设置</button>
+  <button class="tb" data-p="logs">
+    <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+    日志</button>
+</div>
+
+<div class="sheet" id="modelSheet">
+  <div class="sheet-mask" data-close="1"></div>
+  <div class="sheet-body">
+    <div class="sheet-hd">
+      <h4>选择模型</h4>
+      <button class="btn sm" data-close="1" type="button">关闭</button>
+    </div>
+    <div class="sheet-search">
+      <input id="modelSearch" placeholder="搜索模型名…" autocomplete="off">
+    </div>
+    <div class="sheet-list" id="modelList">
+      <div class="empty">点下方「拉取模型」获取列表</div>
+    </div>
+    <div class="sheet-ft">
+      <span class="hint" id="modelCount">—</span>
+      <button class="btn pri" id="bFetchModels" type="button">拉取模型</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   常量：服务商列表内置，不依赖任何 API
+   ============================================================ */
+var PROVIDERS = [
+  { id:"OPENAI_GENERIC", name:"OpenAI 通用",
+    base:"https://api.openai.com/v1",
+    hint:"标准 OpenAI 格式（/v1/chat/completions）。DeepSeek、SophNet、硅基流动等兼容接口都选这个。" },
+  { id:"OPENAI_RESPONSES_GENERIC", name:"OpenAI Responses 通用",
+    base:"https://api.openai.com/v1",
+    hint:"Responses API 格式（/v1/responses），部分新模型专用。" },
+  { id:"ANTHROPIC_GENERIC", name:"Anthropic 通用",
+    base:"https://api.anthropic.com",
+    hint:"Claude 系列，使用 /v1/messages 协议，认证走 x-api-key 头。" },
+  { id:"GEMINI_GENERIC", name:"Gemini 通用",
+    base:"https://generativelanguage.googleapis.com",
+    hint:"Google Gemini，使用 generateModel 协议，Key 放在 URL 参数里。" }
+];
+
+var esc = (function(){
+  var AMP = String.fromCharCode(38,97,109,112,59);
+  var LT  = String.fromCharCode(38,108,116,59);
+  var GT  = String.fromCharCode(38,103,116,59);
+  var QT  = String.fromCharCode(38,113,117,111,116,59);
+  var AP  = String.fromCharCode(38,35,51,57,59);
+  return function(s){
+    if (s == null) s = "";
+    var str = String(s), out = "";
+    for (var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      if (c === 38) out += AMP;
+      else if (c === 60) out += LT;
+      else if (c === 62) out += GT;
+      else if (c === 34) out += QT;
+      else if (c === 39) out += AP;
+      else out += str.charAt(i);
+    }
+    return out;
+  };
+})();
+
+function $(id){ return document.getElementById(id); }
+
+/* 安全取值：元素不存在时返回一个「假元素」，属性读写全部静默吞掉。
+   为什么要这个？——改版时 HTML 删了元素但 JS 还在引用，
+   一句 $s("bUnbind").onclick = ... 就会抛 TypeError，
+   后面所有 JS 全部不执行，用户看到的就是「整页卡住、按钮全哑」。
+   这个项目已经因此踩过一次坑，所以统一用 $s() 做兜底。 */
+var _NULL_EL = null;
+function $s(id){
+  var el = document.getElementById(id);
+  if (el) return el;
+  if (!_NULL_EL){
+    _NULL_EL = {
+      style: {}, classList: { add: function(){}, remove: function(){},
+                              toggle: function(){}, contains: function(){ return false; } },
+      dataset: {}, children: [], innerHTML: "", textContent: "", value: "",
+      className: "", disabled: false, checked: false,
+      addEventListener: function(){}, removeEventListener: function(){},
+      appendChild: function(){}, removeChild: function(){},
+      querySelector: function(){ return null; },
+      querySelectorAll: function(){ return []; },
+      setAttribute: function(){}, getAttribute: function(){ return null; },
+      focus: function(){}, blur: function(){}, click: function(){},
+      closest: function(){ return null; },
+      onclick: null, oninput: null, onchange: null,
+    };
+  }
+  return _NULL_EL;
+}
+
+var _tt = null;
+function toast(msg, type, ms){
+  var t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.className = "toast show" + (type ? " " + type : "");
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){ t.className = "toast"; }, ms || 2400);
+}
+
+/* ============================================================
+   Telegram initData —— 三重兜底
+   ============================================================ */
+var TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var _INIT = "";
+
+function initFromHash(){
+  try {
+    var h = location.hash || "";
+    if (h.indexOf("tgWebAppData") < 0) return "";
+    var m = h.match(/tgWebAppData=([^&]+)/);
+    if (!m) return "";
+    return decodeURIComponent(decodeURIComponent(m[1]));
+  } catch(e){ return ""; }
+}
+
+function initFromSession(){
+  try {
+    var s = sessionStorage.getItem("initParams");
+    if (!s) return "";
+    var o = JSON.parse(s);
+    return o.tgWebAppData || "";
+  } catch(e){ return ""; }
+}
+
+function getInit(){
+  if (_INIT) return _INIT;
+  if (TG && TG.initData){ _INIT = TG.initData; return _INIT; }
+  var h = initFromHash(); if (h){ _INIT = h; return h; }
+  var ss = initFromSession(); if (ss){ _INIT = ss; return ss; }
+  return "";
+}
+
+/* ============================================================
+   启动诊断
+   ============================================================ */
+function showBootTip(){
+  var box = $("bootTip");
+  if (!box) return;
+  var d = getInit();
+  if (d){ box.innerHTML = ""; return; }
+
+  var inTg = !!TG;
+  var hasHash = !!location.hash;
+  var lines = [];
+  lines.push("TG对象:" + (inTg ? "有" : "无"));
+  if (TG) lines.push("initData:" + (TG.initData ? TG.initData.length + "字" : "空"));
+  lines.push("hash:" + (hasHash ? "有" : "无"));
+
+  var msg;
+  if (!inTg && !hasHash){
+    msg = "当前不在 Telegram 环境中打开（普通浏览器），无法获取登录身份。"
+        + "<br>请回到 Telegram，点击 Bot 菜单里的「AI水群」按钮进入。";
+  } else if (!inTg && hasHash){
+    msg = "检测到 Telegram 参数但 SDK 未加载（tg.js 可能被拦截）。"
+        + "<br>请关闭页面后重新从 Bot 打开。";
+  } else {
+    msg = "Telegram SDK 已加载但未拿到登录数据。"
+        + "<br>请关闭页面后重新从 Bot 打开。";
+  }
+
+  box.innerHTML = '<div class="note err">⚠ ' + msg
+    + '<br><span style="font-size:10.5px;opacity:.75">'
+    + esc(lines.join(" | ")) + '</span></div>';
+}
+
+/* ============================================================
+   全球区号列表（250 条，来源主站 cc_list.js / Google libphonenumber）
+   每项：[区号, ISO码, 中文名]
+   ============================================================ */
+var CC_LIST = [
+['+888','TG','Telegram 匿名号码'],
+['+1','AG','安提瓜和巴布达'],['+1','AI','安圭拉'],['+1','AS','美属萨摩亚'],['+1','BB','巴巴多斯'],
+['+1','BM','百慕大'],['+1','BS','巴哈马'],['+1','CA','加拿大'],['+1','DM','多米尼克'],['+1','DO','多米尼加'],
+['+1','GD','格林纳达'],['+1','GU','关岛'],['+1','JM','牙买加'],['+1','KN','圣基茨和尼维斯'],
+['+1','KY','开曼群岛'],['+1','LC','圣卢西亚'],['+1','MF','法属圣马丁'],['+1','MP','北马里亚纳群岛'],
+['+1','MS','蒙特塞拉特'],['+1','PR','波多黎各'],['+1','SX','荷属圣马丁'],['+1','TC','特克斯和凯科斯群岛'],
+['+1','TT','特立尼达和多巴哥'],['+1','US','美国'],['+1','VC','圣文森特和格林纳丁斯'],['+1','VG','英属维尔京群岛'],
+['+1','VI','美属维尔京群岛'],['+7','RU','俄罗斯'],['+7','KZ','哈萨克斯坦'],
+['+20','EG','埃及'],['+27','ZA','南非'],['+30','GR','希腊'],['+31','NL','荷兰'],['+32','BE','比利时'],
+['+33','FR','法国'],['+34','ES','西班牙'],['+36','HU','匈牙利'],['+39','IT','意大利'],['+40','RO','罗马尼亚'],
+['+41','CH','瑞士'],['+43','AT','奥地利'],['+44','GB','英国'],['+44','GG','根西岛'],['+44','IM','马恩岛'],
+['+44','JE','泽西岛'],['+45','DK','丹麦'],['+46','SE','瑞典'],['+47','NO','挪威'],['+47','SJ','斯瓦尔巴和扬马延'],
+['+48','PL','波兰'],['+49','DE','德国'],['+51','PE','秘鲁'],['+52','MX','墨西哥'],['+53','CU','古巴'],
+['+54','AR','阿根廷'],['+55','BR','巴西'],['+56','CL','智利'],['+57','CO','哥伦比亚'],['+58','VE','委内瑞拉'],
+['+60','MY','马来西亚'],['+61','AU','澳大利亚'],['+61','CC','科科斯群岛'],['+61','CX','圣诞岛'],
+['+62','ID','印度尼西亚'],['+63','PH','菲律宾'],['+64','NZ','新西兰'],['+65','SG','新加坡'],['+66','TH','泰国'],
+['+81','JP','日本'],['+82','KR','韩国'],['+84','VN','越南'],['+86','CN','中国大陆'],['+90','TR','土耳其'],
+['+91','IN','印度'],['+92','PK','巴基斯坦'],['+93','AF','阿富汗'],['+94','LK','斯里兰卡'],['+95','MM','缅甸'],
+['+98','IR','伊朗'],['+211','SS','南苏丹'],['+212','MA','摩洛哥'],['+213','DZ','阿尔及利亚'],['+216','TN','突尼斯'],
+['+218','LY','利比亚'],['+220','GM','冈比亚'],['+221','SN','塞内加尔'],['+222','MR','毛里塔尼亚'],['+223','ML','马里'],
+['+224','GN','几内亚'],['+225','CI','科特迪瓦'],['+226','BF','布基纳法索'],['+227','NE','尼日尔'],['+228','TG','多哥'],
+['+229','BJ','贝宁'],['+230','MU','毛里求斯'],['+231','LR','利比里亚'],['+232','SL','塞拉利昂'],['+233','GH','加纳'],
+['+234','NG','尼日利亚'],['+235','TD','乍得'],['+236','CF','中非'],['+237','CM','喀麦隆'],['+238','CV','佛得角'],
+['+239','ST','圣多美和普林西比'],['+240','GQ','赤道几内亚'],['+241','GA','加蓬'],['+242','CG','刚果(布)'],
+['+243','CD','刚果(金)'],['+244','AO','安哥拉'],['+245','GW','几内亚比绍'],['+246','IO','英属印度洋领地'],['+247','AC','阿森松岛'],
+['+248','SC','塞舌尔'],['+249','SD','苏丹'],['+250','RW','卢旺达'],['+251','ET','埃塞俄比亚'],['+252','SO','索马里'],
+['+253','DJ','吉布提'],['+254','KE','肯尼亚'],['+255','TZ','坦桑尼亚'],['+256','UG','乌干达'],['+257','BI','布隆迪'],
+['+258','MZ','莫桑比克'],['+260','ZM','赞比亚'],['+261','MG','马达加斯加'],['+262','RE','留尼汪'],['+262','YT','马约特'],
+['+263','ZW','津巴布韦'],['+264','NA','纳米比亚'],['+265','MW','马拉维'],['+266','LS','莱索托'],['+267','BW','博茨瓦纳'],
+['+268','SZ','斯威士兰'],['+269','KM','科摩罗'],['+290','SH','圣赫勒拿'],['+291','ER','厄立特里亚'],['+297','AW','阿鲁巴'],
+['+298','FO','法罗群岛'],['+299','GL','格陵兰'],['+350','GI','直布罗陀'],['+351','PT','葡萄牙'],['+352','LU','卢森堡'],
+['+353','IE','爱尔兰'],['+354','IS','冰岛'],['+355','AL','阿尔巴尼亚'],['+356','MT','马耳他'],['+357','CY','塞浦路斯'],
+['+358','FI','芬兰'],['+359','BG','保加利亚'],['+370','LT','立陶宛'],['+371','LV','拉脱维亚'],['+372','EE','爱沙尼亚'],
+['+373','MD','摩尔多瓦'],['+374','AM','亚美尼亚'],['+375','BY','白俄罗斯'],['+376','AD','安道尔'],['+377','MC','摩纳哥'],
+['+378','SM','圣马力诺'],['+380','UA','乌克兰'],['+381','RS','塞尔维亚'],['+382','ME','黑山'],['+383','XK','科索沃'],
+['+385','HR','克罗地亚'],['+386','SI','斯洛文尼亚'],['+387','BA','波黑'],['+389','MK','北马其顿'],
+['+420','CZ','捷克'],['+421','SK','斯洛伐克'],['+423','LI','列支敦士登'],['+500','FK','福克兰群岛'],
+['+501','BZ','伯利兹'],['+502','GT','危地马拉'],['+503','SV','萨尔瓦多'],['+504','HN','洪都拉斯'],['+505','NI','尼加拉瓜'],
+['+506','CR','哥斯达黎加'],['+507','PA','巴拿马'],['+508','PM','圣皮埃尔和密克隆'],['+509','HT','海地'],
+['+590','GP','瓜德罗普'],['+591','BO','玻利维亚'],['+592','GY','圭亚那'],['+593','EC','厄瓜多尔'],
+['+594','GF','法属圭亚那'],['+595','PY','巴拉圭'],['+596','MQ','马提尼克'],['+597','SR','苏里南'],
+['+598','UY','乌拉圭'],['+599','CW','库拉索'],['+599','BQ','荷兰加勒比区'],['+670','TL','东帝汶'],
+['+672','NF','诺福克岛'],['+673','BN','文莱'],['+674','NR','瑙鲁'],['+675','PG','巴布亚新几内亚'],
+['+676','TO','汤加'],['+677','SB','所罗门群岛'],['+678','VU','瓦努阿图'],['+679','FJ','斐济'],
+['+680','PW','帕劳'],['+681','WF','瓦利斯和富图纳'],['+682','CK','库克群岛'],['+683','NU','纽埃'],
+['+685','WS','萨摩亚'],['+686','KI','基里巴斯'],['+687','NC','新喀里多尼亚'],['+688','TV','图瓦卢'],
+['+689','PF','法属波利尼西亚'],['+690','TK','托克劳'],['+691','FM','密克罗尼西亚'],['+692','MH','马绍尔群岛'],
+['+800','001','国际免费电话 Freephone'],['+808','001','国际共享码 Shared Cost'],
+['+850','KP','朝鲜'],['+852','HK','中国香港'],['+853','MO','中国澳门'],['+855','KH','柬埔寨'],
+['+856','LA','老挝'],['+870','001','Inmarsat 海事卫星'],['+878','001','环球个人通信 UPT'],
+['+880','BD','孟加拉国'],['+881','001','国际移动卫星 Global Mobile'],
+['+882','001','国际网络 International Networks'],['+883','001','国际网络/语音'],
+['+886','TW','中国台湾'],['+960','MV','马尔代夫'],['+961','LB','黎巴嫩'],['+962','JO','约旦'],
+['+963','SY','叙利亚'],['+964','IQ','伊拉克'],['+965','KW','科威特'],['+966','SA','沙特阿拉伯'],
+['+967','YE','也门'],['+968','OM','阿曼'],['+970','PS','巴勒斯坦'],['+971','AE','阿联酋'],
+['+972','IL','以色列'],['+973','BH','巴林'],['+974','QA','卡塔尔'],['+975','BT','不丹'],
+['+976','MN','蒙古'],['+977','NP','尼泊尔'],['+979','001','国际付费 International Premium'],
+['+991','001','国际电信试用 Trial'],['+992','TJ','塔吉克斯坦'],['+993','TM','土库曼斯坦'],
+['+994','AZ','阿塞拜疆'],['+995','GE','格鲁吉亚'],['+996','KG','吉尔吉斯斯坦'],['+998','UZ','乌兹别克斯坦']
+];
+
+/* 号码规范化：去空格/连字符/括号，去掉本地写法常见的前导 0
+   （印尼号本地写作 081313580948，直接拼 +62 会变成 +620813... -> 无效） */
+function normPhoneNumber(raw){
+  var d = String(raw || '').replace(/[\s\-()（）]/g, '');
+  d = d.replace(/^\+/, '');
+  d = d.replace(/^0+/, '');
+  return d;
+}
+
+function fullPhone(cc, raw){
+  var c = String(cc || '').trim();
+  if (c.charAt(0) !== '+') c = '+' + c;
+  var n = normPhoneNumber(raw);
+  // 用户可能把整个号码（含区号）粘进号码框，
+  // 这时不该再拼一次区号，否则会变成 +868613800138000
+  var cDigits = c.replace(/\D/g, '');
+  if (cDigits && n.indexOf(cDigits) === 0 && n.length > cDigits.length + 4){
+    return '+' + n;
+  }
+  return c + n;
+}
+
+/* ---- 区号下拉交互 ---- */
+var CUR_CC = '+86';
+function initCcPick(){
+  var pick = document.getElementById('cc-pick');
+  if (!pick) return;
+  var btn = document.getElementById('cc-btn');
+  var pop = document.getElementById('cc-pop');
+  var listBox = document.getElementById('cc-list');
+  var queryEl = document.getElementById('cc-query');
+  var label = document.getElementById('cc-label');
+
+  function render(q){
+    q = (q || '').trim().toLowerCase();
+    // 默认把 +86 排最前，方便中国用户
+    var out = CC_LIST.filter(function(c){
+      if (!q) return true;
+      return c[0].indexOf(q) >= 0
+          || c[1].toLowerCase().indexOf(q) >= 0
+          || c[2].toLowerCase().indexOf(q) >= 0;
+    });
+    if (!q){
+      out = out.slice().sort(function(a, b){
+        if (a[0] === '+86') return -1;
+        if (b[0] === '+86') return 1;
+        return 0;
+      });
+    }
+    listBox.innerHTML = out.map(function(c){
+      var act = c[0] === CUR_CC ? ' is-active' : '';
+      return '<button type="button" class="cc-pick__opt' + act
+        + '" data-cc="' + esc(c[0]) + '">'
+        + '<span class="cc-pick__code">' + esc(c[0]) + '</span>'
+        + '<span class="cc-pick__name">' + esc(c[1]) + ' · ' + esc(c[2]) + '</span>'
+        + '</button>';
+    }).join('') || '<div class="cc-pick__empty">无匹配地区</div>';
+
+    var opts = listBox.querySelectorAll('.cc-pick__opt');
+    for (var i = 0; i < opts.length; i++){
+      opts[i].onclick = function(){
+        CUR_CC = this.getAttribute('data-cc');
+        label.textContent = CUR_CC;
+        pop.hidden = true;
+        updatePhoneHint();
+      };
+    }
+  }
+
+  btn.onclick = function(e){
+    e.stopPropagation();
+    pop.hidden = !pop.hidden;
+    if (!pop.hidden){ queryEl.value = ''; render(''); queryEl.focus(); }
+  };
+  queryEl.oninput = function(){ render(queryEl.value); };
+  render('');
+  document.addEventListener('click', function(e){
+    if (!pick.contains(e.target)) pop.hidden = true;
+  });
+}
+
+/* 等 DOM 就绪再初始化区号下拉，避免脚本早于元素执行时拿到 null */
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initCcPick);
+} else {
+  initCcPick();
+}
+
+/* 提示当前拼出来的完整号码 */
+function updatePhoneHint(){
+  var el = document.getElementById('phoneHint');
+  if (!el) return;
+  var raw = document.getElementById('phone').value;
+  var num = normPhoneNumber(raw);
+  if (!num){ el.textContent = ''; return; }
+  el.textContent = '完整号码：' + fullPhone(CUR_CC, num);
+}
+
+/* ============================================================
+   请求层
+   ============================================================ */
+/* 【关键修复 2026-11-21】
+   页面通过 nginx 挂在 https://419ft.com/water/app，
+   而前端原来用的是绝对路径 "/api/xxx" —— 浏览器会解析成
+   https://419ft.com/api/xxx，打到 419ft **主站**上，
+   主站返回 {"code":401,"msg":"未登录或登录已过期"}。
+   前端把这个响应当成"接口 401"，于是所有请求全 401，
+   看起来像 initData 失效，实际根本没见过 water-app。
+
+   这里按路径自动推导部署前缀，兼容：
+     /water/app -> /water      /water/ -> /water
+     /app       -> ""          /      -> ""
+*/
+var BASE = (function(){
+  var p = location.pathname || "/";
+  p = p.replace(/\/app\/?$/, "");   // 去掉末尾 /app
+  p = p.replace(/\/+$/, "");        // 去掉末尾斜杠
+  return p;
+})();
+
+function appUrl(path){
+  if (!path) return BASE || "/";
+  return BASE + path;
+}
+
+function api(path, opt){
+  opt = opt || {};
+  var headers = { "X-Init-Data": getInit() };
+  var body = opt.body;
+  if (body){
+    headers["Content-Type"] = "application/json";
+    if (!body.initData) body.initData = getInit();
+  }
+  var url = appUrl(path);
+  return fetch(url, {
+    method: opt.method || (body ? "POST" : "GET"),
+    headers: headers,
+    cache: "no-store",
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){
+    return r.text().then(function(txt){
+      var j = null;
+      try { j = JSON.parse(txt); } catch(e){ j = null; }
+      if (!j || typeof j !== "object"){
+        // 不是我们的 JSON —— 说明打到了别的服务（多半是主站）
+        return { ok: false, err: "接口返回异常（HTTP " + r.status
+          + "）。请求地址：" + url
+          + "。若地址里没有部署前缀，说明路径解析有问题。" };
+      }
+      if (!j.ok && !j.err) j.err = "HTTP " + r.status;
+      // 主站的特征响应：{code, msg} 且没有 ok 字段
+      if (typeof j.code === "number" && j.ok === undefined){
+        j.err = "打到主站了（" + (j.msg || ("code " + j.code))
+          + "）。请求地址：" + url + "，应带 " + (BASE || "") + " 前缀。";
+      }
+      return j;
+    });
+  }).catch(function(e){
+    return { ok: false, err: "网络错误：" + e.message + "（" + url + "）" };
+  });
+}
+
+var S = { me:null, groups:[], selected:[], quiet:[], models:[] };
+
+/* ============================================================
+   服务商下拉：纯本地渲染，不等 API
+   ============================================================ */
+function buildPresetSelect(){
+  var sel = $("aiPreset");
+  if (!sel) return;          // 元素不存在（改版遗留）时静默跳过
+  sel.innerHTML = "";
+  for (var i=0;i<PROVIDERS.length;i++){
+    var p = PROVIDERS[i];
+    var o = document.createElement("option");
+    o.value = p.id;
+    o.textContent = p.name;
+    sel.appendChild(o);
+  }
+  updatePresetHint();
+}
+
+function updatePresetHint(){
+  var id = $("aiPreset").value;
+  var hit = null;
+  for (var i=0;i<PROVIDERS.length;i++){
+    if (PROVIDERS[i].id === id){ hit = PROVIDERS[i]; break; }
+  }
+  $("presetHint").textContent = hit ? hit.hint : "";
+}
+
+$("aiPreset").onchange = function(){
+  updatePresetHint();
+  var id = this.value;
+  for (var i=0;i<PROVIDERS.length;i++){
+    if (PROVIDERS[i].id === id){
+      $("aiBase").value = PROVIDERS[i].base;
+      break;
+    }
+  }
+};
+
+/* ============================================================
+   Tab
+   ============================================================ */
+$("tabbar").addEventListener("click", function(e){
+  var b = e.target.closest(".tb");
+  if (!b) return;
+  var all = document.querySelectorAll(".tb");
+  for (var i=0;i<all.length;i++) all[i].classList.remove("on");
+  b.classList.add("on");
+  var panes = document.querySelectorAll(".pane");
+  for (var j=0;j<panes.length;j++) panes[j].classList.remove("on");
+  var p = $("pane-" + b.getAttribute("data-p"));
+  if (p) p.classList.add("on");
+  if (b.getAttribute("data-p") === "logs") loadLogs();
+});
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function render(){
+  var m = S.me;
+  if (!m) return;
+
+  var running = !!(m.runtime && m.runtime.running);
+  $("dot").className = running ? "on" : "";
+  $("stPill").textContent = running ? "运行中" : "未启动";
+  $("stPill").className = "pill " + (running ? "ok" : "");
+  $("rtHint").textContent = running ? "引擎运行中" : "已停止";
+
+  var st = m.stat || {};
+  $("nSent").textContent = st.sent || 0;
+  $("nSkip").textContent = st.skipped || 0;
+  $("nTok").textContent  = st.tokens || 0;
+
+  $("bStart").disabled = running;
+  $("bStop").disabled = !running;
+
+  var ai = m.ai || {};
+  $("aiBase").value  = ai.base || "";
+  $("aiModel").value = ai.model || "";
+  $("aiKey").value   = "";
+
+  if (ai.provider){
+    var found = false;
+    // 【保护】sel 可能还没被 buildPresetSelect() 填充 options，
+    // 或者元素不存在（旧版 HTML）。直接读 sel.options.length 会抛
+    // TypeError 导致整个 render 中断 —— 表现就是「配置检查空白、
+    // 开奖一直加载中」。这里必须防住。
+    var sel = $("aiPreset");
+    var opts = (sel && sel.options) ? sel.options : [];
+    for (var i=0;i<opts.length;i++){
+      if (opts[i].value === ai.provider){ sel.selectedIndex = i; found = true; break; }
+    }
+    if (found) updatePresetHint();
+  }
+
+  if (ai.has_key){
+    $("keyNote").textContent = "已保存：" + (ai.key_mask || "****") + "（留空不修改）";
+    $("keyNote").className = "note ok";
+  } else {
+    $("keyNote").textContent = "尚未配置 API Key";
+    $("keyNote").className = "note";
+  }
+
+  // 单账号绑定状态
+  if (m.tg_bound){
+    $s("tgPill").textContent = "已绑定";
+    $s("tgPill").className = "pill ok";
+    $s("tgForm").style.display = "none";
+    $s("tgBound").style.display = "block";
+    $s("boundPhone").textContent = m.tg_phone || "—";
+  } else {
+    $s("tgPill").textContent = "未绑定";
+    $s("tgPill").className = "pill bad";
+    $s("tgForm").style.display = "block";
+    $s("tgBound").style.display = "none";
+  }
+
+  var cfg = m.cfg || {};
+$("maxDay").value  = cfg.max_per_day || 100;
+  $("gapSec").value  = (cfg.min_gap_sec != null) ? cfg.min_gap_sec : 120;
+  $("quoteProb").value = (cfg.quote_prob != null) ? cfg.quote_prob : 0.3;
+  S.selected = (cfg.groups || []).map(function(g){ return g.id; });
+  S.quiet = (cfg.quiet_hours || []).slice();
+  renderHours();
+  renderGroups();
+  renderChecks();
+  $("grpHint").textContent = "已选 " + S.selected.length;
+
+  // 把「AI 自主判断」这句话补上真实额度，用户才知道今天还能聊多少
+  try {
+    var used = (m.stat && m.stat.sent) || 0;
+    var cap = cfg.max_per_day || 100;
+    $("quotaHint").textContent = "AI 自主判断 · 今日 " + used + "/" + cap;
+  } catch(e){}
+}
+
+
+function renderChecks(){
+  var m = S.me;
+  if (!m) return;
+  var items = [
+    { ok: !!m.tg_bound, t:"绑定 TG 账号", d:"用你自己的号去水群" },
+    { ok: !!(m.ai && m.ai.has_key), t:"配置 AI Key", d:"填你自己的接口" },
+    { ok: ((m.cfg && m.cfg.groups) || []).length > 0, t:"选择目标群", d:"至少选一个" }
+  ];
+  var h = "";
+  for (var i=0;i<items.length;i++){
+    var it = items[i];
+    h += '<div class="chk">'
+      + '<span class="ic' + (it.ok ? " ok" : "") + '">' + (it.ok ? "✓" : "·") + '</span>'
+      + '<div class="tx">' + esc(it.t) + '<small>' + esc(it.d) + '</small></div>'
+      + '<span class="pill ' + (it.ok ? "ok" : "") + '">' + (it.ok ? "已完成" : "待完成") + '</span>'
+      + '</div>';
+  }
+  $("checks").innerHTML = h;
+}
+
+function renderHours(){
+  var h = "";
+  for (var i=0;i<24;i++){
+    h += '<button class="hour' + (S.quiet.indexOf(i) >= 0 ? " on" : "")
+      + '" data-h="' + i + '">' + i + '</button>';
+  }
+  $("hours").innerHTML = h;
+}
+
+$("hours").addEventListener("click", function(e){
+  var b = e.target.closest("[data-h]");
+  if (!b) return;
+  var hh = parseInt(b.getAttribute("data-h"), 10);
+  var idx = S.quiet.indexOf(hh);
+  if (idx >= 0) S.quiet.splice(idx, 1); else S.quiet.push(hh);
+  renderHours();
+});
+
+function renderGroups(){
+  if (!S.groups.length){
+    $("grpList").innerHTML = '<div class="empty">点击上面按钮加载</div>';
+    return;
+  }
+  var h = "";
+  for (var i=0;i<S.groups.length;i++){
+    var g = S.groups[i];
+    var on = S.selected.indexOf(g.id) >= 0;
+    var sub = g.username ? ('<small>@' + esc(g.username) + '</small>') : '';
+    h += '<div class="gitem" data-id="' + g.id + '">'
+      + '<div class="cb' + (on ? " on" : "") + '"></div>'
+      + '<div class="nm">' + esc(g.title || g.username || g.id) + sub + '</div>'
+      + '<span class="pill">' + (g.kind === "channel" ? "频道" : "群") + '</span>'
+      + '</div>';
+  }
+  $("grpList").innerHTML = h;
+}
+
+$("grpList").addEventListener("click", function(e){
+  var it = e.target.closest(".gitem");
+  if (!it) return;
+  var id = parseInt(it.getAttribute("data-id"), 10);
+  var idx = S.selected.indexOf(id);
+  if (idx >= 0) S.selected.splice(idx, 1); else S.selected.push(id);
+  var cb = it.querySelector(".cb");
+  if (cb) cb.classList.toggle("on");
+  $("grpHint").textContent = "已选 " + S.selected.length;
+});
+
+/* ============================================================
+   数据加载
+   ============================================================ */
+function reload(){
+  return api("/api/me").then(function(r){
+    if (r && r.ok){ S.me = r.data; render(); }
+    else { toast((r && r.err) || "加载失败", "err", 4000); }
+  });
+}
+
+/* ============================================================
+   启停
+   ============================================================ */
+$("bStart").onclick = function(){
+  var b = this;
+  var m = S.me || {};
+  var miss = [];
+  if (!m.tg_bound) miss.push("绑定TG");
+  if (!(m.ai && m.ai.has_key)) miss.push("配置AI Key");
+  if (!((m.cfg && m.cfg.groups) || []).length) miss.push("选择群");
+  if (miss.length){
+    toast("还缺：" + miss.join("、"), "err", 5000);
+    return;
+  }
+  b.disabled = true;
+  b.textContent = "启动中…";
+  api("/api/engine/start", { body:{} }).then(function(r){
+    b.textContent = "启动";
+    if (r && r.ok) toast(r.msg || "已启动", "ok");
+    else toast((r && (r.err || r.msg)) || "启动失败", "err", 6000);
+    reload();
+  });
+};
+
+$("bStop").onclick = function(){
+  api("/api/engine/stop", { body:{} }).then(function(r){
+    toast((r && r.msg) || "已停止", "ok");
+    reload();
+  });
+};
+
+/* ============================================================
+   模型
+   ============================================================ */
+function renderModels(kw){
+  var box = $("modelList");
+  var q = (kw || "").toLowerCase().trim();
+  var list = S.models;
+  if (q) list = list.filter(function(m){ return m.toLowerCase().indexOf(q) >= 0; });
+
+  if (!S.models.length){
+    box.innerHTML = '<div class="empty">点下方「拉取模型」获取列表</div>';
+    $("modelCount").textContent = "—";
+    return;
+  }
+  if (!list.length){
+    box.innerHTML = '<div class="empty">没有匹配的模型</div>';
+    $("modelCount").textContent = "共 " + S.models.length + " 个";
+    return;
+  }
+  var cur = $("aiModel").value;
+  var h = "";
+  for (var i=0;i<list.length;i++){
+    h += '<div class="mitem' + (list[i] === cur ? " on" : "") + '" data-m="'
+      + esc(list[i]) + '">' + esc(list[i]) + '</div>';
+  }
+  box.innerHTML = h;
+  $("modelCount").textContent = "共 " + S.models.length + " 个"
+    + (q ? ("，匹配 " + list.length) : "");
+}
+
+function fetchModels(){
+  var b = $("bFetchModels");
+  var base = $("aiBase").value.trim();
+  var key = $("aiKey").value.trim();
+  var provider = $("aiPreset").value;
+
+  if (!base){ toast("请先填写接口地址", "err"); return; }
+  var hasSaved = S.me && S.me.ai && S.me.ai.has_key;
+  if (!key && !hasSaved){ toast("请先填写 API Key", "err"); return; }
+
+  b.disabled = true;
+  b.textContent = "拉取中…";
+  $("modelList").innerHTML = '<div class="empty">正在拉取…</div>';
+
+  api("/api/ai/models", { body:{ base: base, key: key, provider: provider } })
+    .then(function(r){
+      b.disabled = false;
+      b.textContent = "拉取模型";
+      if (r && r.ok && r.data && r.data.length){
+        S.models = r.data;
+        renderModels($("modelSearch").value);
+        toast("共 " + S.models.length + " 个模型", "ok");
+      } else {
+        S.models = [];
+        var msg = (r && (r.err || r.msg)) || "拉取失败";
+        $("modelList").innerHTML = '<div class="empty">' + esc(msg) + '</div>';
+        $("modelCount").textContent = "—";
+        toast(msg, "err", 4500);
+      }
+    });
+}
+
+$("bPickModel").onclick = function(){
+  $("modelSheet").classList.add("on");
+  renderModels($("modelSearch").value);
+  if (!S.models.length){
+    var base = $("aiBase").value.trim();
+    var key = $("aiKey").value.trim();
+    var hasSaved = S.me && S.me.ai && S.me.ai.has_key;
+    if (base && (key || hasSaved)) fetchModels();
+  }
+};
+
+$("aiModel").onclick = function(){ $("bPickModel").click(); };
+$("modelSearch").oninput = function(){ renderModels(this.value); };
+$("bFetchModels").onclick = fetchModels;
+
+$("modelList").addEventListener("click", function(e){
+  var it = e.target.closest(".mitem");
+  if (!it) return;
+  $("aiModel").value = it.getAttribute("data-m");
+  $("modelSheet").classList.remove("on");
+  toast("已选择：" + it.getAttribute("data-m"), "ok");
+});
+
+$("modelSheet").addEventListener("click", function(e){
+  if (e.target.closest("[data-close]")) $("modelSheet").classList.remove("on");
+});
+
+/* ============================================================
+   AI 保存 / 测试
+   ============================================================ */
+$("bTest").onclick = function(){
+  var b = this;
+  b.disabled = true;
+  b.textContent = "测试中…";
+  api("/api/ai/test", { body:{
+    base: $("aiBase").value.trim(),
+    model: $("aiModel").value.trim(),
+    key: $("aiKey").value.trim(),
+    provider: $("aiPreset").value
+  }}).then(function(r){
+    b.disabled = false;
+    b.textContent = "测试连接";
+    if (r && r.ok) toast("连接正常：" + (r.msg || ""), "ok", 3000);
+    else toast((r && (r.err || r.msg)) || "连接失败", "err", 4500);
+  });
+};
+
+$("bSaveAi").onclick = function(){
+  var body = {
+    base: $("aiBase").value.trim(),
+    model: $("aiModel").value.trim(),
+    provider: $("aiPreset").value
+  };
+  var k = $("aiKey").value.trim();
+  if (k) body.key = k;
+  api("/api/ai/save", { body: body }).then(function(r){
+    if (r && r.ok){ S.me = r.data; render(); toast("已保存", "ok"); }
+    else toast((r && r.err) || "保存失败", "err");
+  });
+};
+/* ============================================================
+   预览：不绑 TG 也能验证 AI 到底会不会说话
+   ============================================================ */
+$("bPreview").onclick = function(){
+  var b = this;
+  b.disabled = true;
+  b.textContent = "生成中…";
+  var note = $("previewNote");
+  note.style.display = "block";
+  note.className = "note";
+  note.textContent = "正在用你的 Key 实际调用一次模型…";
+
+  var body = {
+    base: $("aiBase").value.trim(),
+    model: $("aiModel").value.trim(),
+    provider: $("aiPreset").value
+  };
+  var k = $("aiKey").value.trim();
+  if (k) body.key = k;
+
+  api("/api/ai/preview", { body: body }).then(function(r){
+    b.disabled = false;
+    b.textContent = "预览 AI 会说什么";
+    if (!r || !r.ok){
+      note.className = "note err";
+      note.textContent = "预览失败：" + ((r && r.err) || "未知错误");
+      return;
+    }
+    var res = r.result || {};
+    var lines = [];
+    lines.push("耗时 " + (r.elapsed_ms || 0) + "ms"
+      + (r.tokens ? "，tokens " + r.tokens : ""));
+    if (res.skip){
+      lines.push("AI 决定此刻不说话（这是正常的，说明它在遵守人格）");
+      lines.push("原始输出：" + (res.raw || "").slice(0, 60));
+    } else {
+      lines.push("AI 会发：" + (res.final || ""));
+      if (res.is_ad) lines.push("⚠ 但命中了广告特征，实际不会发送");
+      else lines.push("✓ 这道闸全部通过，实际群里就会发这句");
+    }
+    if (r.draw){
+      lines.push("开奖注入：第 " + (r.draw.issue || "?") + " 期 和值 "
+        + (r.draw.total) + " " + (r.draw.combo || ""));
+    } else {
+      lines.push("开奖注入：无（不影响发言，只是 AI 不知道开奖）");
+    }
+    var drop = ((r.input && r.input.dropped) || []);
+    if (drop.length){
+      lines.push("被过滤掉的样例消息：" + drop.length + " 条（"
+        + drop.map(function(x){ return x.reason; }).join("/") + "）");
+    }
+    note.className = res.would_send ? "note ok" : "note";
+    note.innerHTML = esc(lines.join("\n")).replace(/\n/g, "<br>");
+  });
+};
+
+/* ============================================================
+   自检
+   ============================================================ */
+$("bDiag").onclick = function(){
+  var b = this;
+  b.disabled = true;
+  b.textContent = "检查中…";
+  var box = $("diagBox");
+  api("/api/diag").then(function(r){
+    b.disabled = false;
+    b.textContent = "运行";
+    if (!r || !r.ok){
+      box.innerHTML = '<div class="note err">自检失败：'
+        + esc((r && r.err) || "未知错误") + '</div>';
+      return;
+    }
+    var h = "";
+    var list = r.data || [];
+    for (var i=0;i<list.length;i++){
+      var it = list[i];
+      h += '<div class="chk">'
+        + '<span class="ic' + (it.ok ? " ok" : "") + '">' + (it.ok ? "✓" : "!") + '</span>'
+        + '<div class="tx">' + esc(it.name)
+        + (it.detail ? '<small>' + esc(it.detail) + '</small>' : '')
+        + '</div>'
+        + '<span class="pill ' + (it.ok ? "ok" : "bad") + '">'
+        + (it.ok ? "OK" : "异常") + '</span>'
+        + '</div>';
+    }
+    var sm = r.summary || {};
+    var modeLine = "";
+    if (r.mode && r.mode.dry_run){
+      modeLine = '<div class="note">' + esc(r.mode.text) + '</div>';
+    }
+    if (sm.fail > 0){
+      h = '<div class="note err">有 ' + sm.fail + ' 项异常，下面标红的先解决</div>'
+        + modeLine + h;
+    } else {
+      h = '<div class="note ok">全部通过（' + sm.total + ' 项）</div>'
+        + modeLine + h;
+    }
+    box.innerHTML = h;
+  });
+};
+
+/* ============================================================
+   TG
+   ============================================================ */
+$("bSendCode").onclick = function(){
+  var b = this;
+  if (b.disabled) return;      // 冷却中，直接拦掉重复点击
+  // 区号 + 号码分开填，这里拼成 E.164 格式再发
+  var raw = $("phone").value;
+  var num = normPhoneNumber(raw);
+  if (!num){
+    toast("请输入手机号", "err");
+    return;
+  }
+  // 把规范化后的号码写回输入框，让用户看到实际发出去的
+  if (raw.trim() !== num) $("phone").value = num;
+
+  var full = fullPhone(CUR_CC, num);
+  // E.164：+[区号][号码]，总数字位 7~15
+  var digits = full.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15){
+    toast("号码长度不对（" + full + "，共 " + digits.length
+      + " 位）。请确认区号是否选对（当前 " + CUR_CC + "）", "err", 5000);
+    return;
+  }
+
+  b.disabled = true;
+  b.textContent = "发送中…";
+  api("/api/tg/sendcode", { body:{ phone: full } }).then(function(r){
+    if (r && r.ok){
+      toast(r.msg || "验证码已发送", "ok", 3500);
+      if (r.already){ b.disabled = false; b.textContent = "发送验证码"; reload(); return; }
+      $("codeBox").style.display = "block";
+      // 冷却倒计时：Telegram 对同号码有防刷，连续点会静默不发
+      startSendCooldown(r.cooldown || 90);
+      if (r.hint) toast(r.hint, "warn", 6000);
+    } else {
+      // 后端返回冷却秒数时，也进入倒计时
+      var wait = (r && r.cooldown) ? r.cooldown : 0;
+      if (wait > 0){
+        startSendCooldown(wait);
+        toast((r && r.err) || "请稍后再试", "err", 5000);
+      } else {
+        b.disabled = false;
+        b.textContent = "发送验证码";
+        toast((r && r.err) || "发送失败", "err", 5000);
+      }
+    }
+  });
+};
+
+/* 验证码发送冷却倒计时 —— 防止用户狂点导致 Telegram 静默不发 */
+var _sendTimer = null;
+function startSendCooldown(sec){
+  var b = $("bSendCode");
+  if (!b) return;
+  if (_sendTimer){ clearInterval(_sendTimer); _sendTimer = null; }
+  var left = Math.max(1, parseInt(sec, 10) || 90);
+  b.disabled = true;
+  b.textContent = "请等 " + left + " 秒";
+  _sendTimer = setInterval(function(){
+    left--;
+    if (left <= 0){
+      clearInterval(_sendTimer); _sendTimer = null;
+      b.disabled = false;
+      b.textContent = "重新发送验证码";
+    } else {
+      b.textContent = "请等 " + left + " 秒";
+    }
+  }, 1000);
+}
+$("phone").addEventListener("input", updatePhoneHint);
+
+$("bVerify").onclick = function(){
+  var b = this;
+  b.disabled = true;
+  b.textContent = "验证中…";
+  api("/api/tg/verify", { body:{
+    code: $("code").value.trim(),
+    password: $("pwd").value.trim()
+  }}).then(function(r){
+    b.disabled = false;
+    b.textContent = "验证并绑定";
+    if (r && r.ok){
+      toast(r.msg || "绑定成功", "ok");
+      $("codeBox").style.display = "none";
+      $("deliveryHint").style.display = "none";
+      reload();
+    }
+    else {
+      toast((r && r.err) || "验证失败", "err", 4000);
+      if (r && r.need_password) $("pwd").focus();
+    }
+  });
+};
+
+/* 改用其它方式接收验证码 —— 这是「收不到」时最关键的一步 */
+$("bResend").onclick = function(){
+  var b = this;
+  if (b.disabled) return;
+  b.disabled = true;
+  b.textContent = "正在切换…";
+  api("/api/tg/resend", { body:{} }).then(function(r){
+    b.disabled = false;
+    b.textContent = "改用其它方式接收";
+    if (r && r.ok){
+      toast(r.msg || "已改用其它方式", "ok", 5000);
+      var dh = $("deliveryHint");
+      dh.style.display = "block";
+      dh.className = "note ok";
+      dh.textContent = r.msg + (r.next_type ?
+        "（Telegram 建议下次用：" + r.next_type.replace("SentCodeType", "") + "）" : "");
+    } else {
+      toast((r && r.err) || "切换失败", "err", 5000);
+    }
+  });
+};
+
+$("bUnbind").onclick = function(){
+  if (!confirm("确定解绑？引擎会同时停止，以后要用需要重新绑手机号。")) return;
+  api("/api/tg/unbind", { body:{} }).then(function(r){
+    toast((r && r.msg) || "已解绑", "ok");
+    reload();
+  });
+};
+
+/* ============================================================
+   群
+   ============================================================ */
+$("bLoadGrp").onclick = function(){
+  var b = this;
+  b.disabled = true;
+  b.textContent = "加载中…";
+  api("/api/groups/dialogs").then(function(r){
+    b.disabled = false;
+    b.textContent = "加载我的群列表";
+    if (r && r.ok){
+      S.groups = r.data || [];
+      renderGroups();
+      toast("共 " + S.groups.length + " 个群/频道", "ok");
+    } else {
+      toast((r && r.err) || "加载失败", "err", 4000);
+    }
+  });
+};
+
+$("bSaveCfg").onclick = function(){
+  var groups = [];
+  for (var i=0;i<S.selected.length;i++){
+    var id = S.selected[i], found = null;
+    for (var j=0;j<S.groups.length;j++){
+      if (S.groups[j].id === id){ found = S.groups[j]; break; }
+    }
+    // 【关键】必须带上 chat_id / kind / megagroup：
+    // 原版只传 id，后端无法判断是超级群还是普通群，
+    // 算出来的 chat_id 形态和 Telegram 真实值不一致，
+    // 频率统计和日志会跨群串味。
+    var g = { id: id };
+    if (found){
+      g.title = found.title || "";
+      g.username = found.username || "";
+      if (found.chat_id != null) g.chat_id = found.chat_id;
+      if (found.kind) g.kind = found.kind;
+      if (found.megagroup != null) g.megagroup = !!found.megagroup;
+    }
+    groups.push(g);
+  }
+  api("/api/cfg/save", { body:{
+    groups: groups,
+    max_per_day: parseInt($("maxDay").value, 10) || 200,
+    min_gap_sec: parseInt($("gapSec").value, 10),
+    quote_prob: parseFloat($("quoteProb").value),
+    quiet_hours: S.quiet.slice()
+  }}).then(function(r){
+    if (r && r.ok){ S.me = r.data; render(); toast("设置已保存", "ok"); }
+    else toast((r && r.err) || "保存失败", "err");
+  });
+};
+
+/* ============================================================
+   日志
+   ============================================================ */
+function loadLogs(){
+  var kind = (S.logKind || "");
+  var url = "/api/logs?limit=300" + (kind ? ("&kind=" + encodeURIComponent(kind)) : "");
+  api(url).then(function(r){
+    var box = $("logBox");
+    if (!r || !r.ok || !r.data || !r.data.length){
+      box.innerHTML = '<div class="empty">暂无日志'
+        + (kind ? ("（筛选：" + esc(kind) + "）") : "") + '</div>';
+      return;
+    }
+    var h = "";
+    for (var i=0;i<r.data.length;i++){
+      var x = r.data[i];
+      var d = new Date(x.ts * 1000);
+      var hh = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      h += '<div class="logline ' + esc(x.kind) + '">'
+        + '<span class="tm">' + hh + '</span>'
+        + '<span class="tx">' + esc(x.detail) + '</span></div>';
+    }
+    box.innerHTML = h;
+  });
+}
+S.logKind = "";
+$("logFilter").addEventListener("click", function(e){
+  var b = e.target.closest("[data-k]");
+  if (!b) return;
+  var all = this.querySelectorAll("[data-k]");
+  for (var i=0;i<all.length;i++) all[i].classList.remove("on");
+  b.classList.add("on");
+  S.logKind = b.getAttribute("data-k");
+  loadLogs();
+});
+
+$("bRefreshLog").onclick = loadLogs;
+$("bClearLog").onclick = function(){
+  api("/api/logs/clear", { body:{} }).then(function(){
+    loadLogs();
+    toast("已清空", "ok");
+  });
+};
+
+/* ============================================================
+   开奖
+   ============================================================ */
+function loadDraw(){
+  api("/api/draw").then(function(r){
+    var d = (r && r.data) ? r.data : null;
+    if (d && (d.qishu || d.issue)){
+      $("drawNote").textContent = "最新开奖　第 " + (d.qishu || d.issue) + " 期　"
+        + (d.he || d.total || "?") + "　" + (d.combo || "");
+    } else {
+      $("drawNote").textContent = "开奖数据暂不可用";
+    }
+  });
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+function boot(){
+  buildPresetSelect();
+
+  if (TG){
+    try {
+      TG.ready();
+      TG.expand();
+      if (TG.setHeaderColor) TG.setHeaderColor("#08090b");
+      if (TG.setBackgroundColor) TG.setBackgroundColor("#08090b");
+      if (TG.disableVerticalSwipes) TG.disableVerticalSwipes();
+    } catch(e){}
+  }
+
+  showBootTip();
+
+  if (!getInit()){
+    console.warn("[boot] 无 initData，跳过数据加载");
+    return;
+  }
+
+  reload().then(loadDraw);
+}
+
+boot();
+
+setInterval(function(){
+  if (!getInit()) return;
+  var p = $("pane-home");
+  if (p && p.classList.contains("on")) reload();
+}, 8000);
+
+setInterval(function(){
+  if (!getInit()) return;
+  var p = $("pane-logs");
+  if (p && p.classList.contains("on")) loadLogs();
+}, 6000);
+
+})();
+</script>
+</body>
+</html>

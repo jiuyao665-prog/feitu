@@ -1,0 +1,33 @@
+{
+  "site_name": "419FT 控制台",
+  "slogan": "算法 预测 自动投注",
+  "logo_text": "419FT",
+  "footer_text": "",
+  "contact": "",
+  "announce_enabled": false,
+  "announce_title": "这是什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么",
+  "announce_body": "什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么",
+  "announce_level": "danger",
+  "announce_updated_at": 1791909312,
+  "register_open": true,
+  "login_open": true,
+  "redeem_open": true,
+  "engine_enabled": true,
+  "free_mode_enabled": true,
+  "maintenance_mode": false,
+  "maintenance_msg": "系统维护中，请稍后再试",
+  "free_day_enabled": false,
+  "free_auto_comp": true,
+  "free_dates": [
+    "2026-11-13",
+    "2026-11-14"
+  ],
+  "free_comp_hours": 20,
+  "register_need_invite": false,
+  "trial_days": 0,
+  "default_balance": 0,
+  "notice_top": "什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么什么",
+  "notice_top_enabled": false,
+  "icp": "",
+  "updated_at": 1794615188
+}

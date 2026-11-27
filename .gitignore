@@ -1,0 +1,61 @@
+# ---- 运行时数据（含用户隐私，默认不提交）----
+tgauto/web/users.json
+tgauto/web/admins.json
+tgauto/web/sessions.json
+tgauto/web/adm_sessions.json
+tgauto/web/me_cache.json
+tgauto/web/pay_orders.json
+tgauto/web/ip_bans.json
+tgauto/web/bot_accounts.json
+tgauto/web/bot_claims.json
+tgauto/web/mail_config.json
+tgauto/web/cards.json
+tgauto/web/plan_hall_data.json
+tgauto/web/hall_store.json
+tgauto/web/pc28_history_cache.json
+tgauto/web/yu28_key.txt
+tgauto/web/.yu28_cache.json
+tgauto/web/security_private/
+tgauto/web/data/
+water/data/
+*.session
+*.session-journal
+
+# ---- 数据库 ----
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ---- 日志与备份 ----
+*.log
+*.bak
+*.bak_*
+*.before_*
+*.deladmin*
+*.removed*
+
+# ---- 密钥 ----
+.env
+.env.*
+*.pem
+*.key
+config.local.*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 运行时锁 ----
+*.lock
+*.pid

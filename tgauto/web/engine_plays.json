@@ -1,0 +1,187 @@
+{
+  "regular": {
+    "pickMode": "sync",
+    "tasks": [
+      {
+        "name": "任务1",
+        "enabled": true,
+        "betTypes": [
+          "dx"
+        ],
+        "syncSortBy": "rate20",
+        "statWindow": "20",
+        "betMode": "flat",
+        "flatAmtMode": "fixed",
+        "amount": "100",
+        "percent": "5",
+        "seqAmounts": [
+          "100",
+          "200",
+          "300"
+        ],
+        "martingale": "2",
+        "martingaleMax": "10",
+        "amt333": [
+          "100",
+          "200",
+          "300"
+        ],
+        "loseEndBehavior": "reset",
+        "winEndBehavior": "reset"
+      }
+    ],
+    "betMode": "flat",
+    "flatAmtMode": "fixed",
+    "flatAmt": "",
+    "baseAmount": "100",
+    "riseOnMiss": false,
+    "riseOnHit": false,
+    "m333Groups": [
+      ""
+    ],
+    "betString": "",
+    "contentCount": "1",
+    "ambushEnabled": false,
+    "ambushMode": "lose",
+    "ambushPeriods": "5",
+    "ambushChaseWin": false
+  },
+  "chase": {
+    "monitorGroup": "https://t.me/cnad198",
+    "monitorUser": "@Qingshan28",
+    "followMode": "ratio",
+    "ratio": "100",
+    "ambushEnabled": false,
+    "ambushMode": "lose",
+    "ambushPeriods": 5,
+    "ambushChaseWin": false
+  },
+  "algorithm": {
+    "pickMode": "sync",
+    "tasks": [
+      {
+        "name": "任务1",
+        "enabled": true,
+        "betTypes": [
+          "dx"
+        ],
+        "syncSortBy": "rate20",
+        "statWindow": "20",
+        "betMode": "flat",
+        "flatAmtMode": "fixed",
+        "amount": "100",
+        "percent": "5",
+        "seqAmounts": [
+          "100",
+          "200",
+          "300"
+        ],
+        "martingale": "2",
+        "martingaleMax": "10",
+        "amt333": [
+          "100",
+          "200",
+          "300"
+        ],
+        "loseEndBehavior": "reset",
+        "winEndBehavior": "reset"
+      }
+    ],
+    "betTypes": [
+      "dx"
+    ],
+    "syncSortBy": "rate",
+    "statWindow": "20",
+    "betMode": "flat",
+    "flatAmtMode": "fixed",
+    "flatAmt": "",
+    "baseAmount": "100",
+    "riseOnMiss": false,
+    "riseOnHit": false,
+    "m333Groups": [
+      ""
+    ],
+    "algoType": "markov",
+    "ambushEnabled": false,
+    "ambushMode": "lose",
+    "ambushPeriods": "5",
+    "ambushChaseWin": false
+  },
+  "dragon": {
+    "pickMode": "sync",
+    "tasks": [
+      {
+        "name": "任务1",
+        "enabled": true,
+        "betTypes": [
+          "dx"
+        ],
+        "syncSortBy": "rate20",
+        "statWindow": "20",
+        "betMode": "flat",
+        "flatAmtMode": "fixed",
+        "amount": "100",
+        "percent": "5",
+        "seqAmounts": [
+          "100",
+          "200",
+          "300"
+        ],
+        "martingale": "2",
+        "martingaleMax": "10",
+        "amt333": [
+          "100",
+          "200",
+          "300"
+        ],
+        "loseEndBehavior": "reset",
+        "winEndBehavior": "reset"
+      }
+    ],
+    "shape": "long",
+    "playGroup": "bs",
+    "minLen": "3",
+    "ambushEnabled": false,
+    "ambushMode": "lose",
+    "ambushPeriods": "5",
+    "ambushChaseWin": false
+  },
+  "miss": {
+    "pickMode": "sync",
+    "tasks": [
+      {
+        "name": "任务1",
+        "enabled": true,
+        "betTypes": [
+          "dx"
+        ],
+        "syncSortBy": "rate20",
+        "statWindow": "20",
+        "betMode": "flat",
+        "flatAmtMode": "fixed",
+        "amount": "100",
+        "percent": "5",
+        "seqAmounts": [
+          "100",
+          "200",
+          "300"
+        ],
+        "martingale": "2",
+        "martingaleMax": "10",
+        "amt333": [
+          "100",
+          "200",
+          "300"
+        ],
+        "loseEndBehavior": "reset",
+        "winEndBehavior": "reset"
+      }
+    ],
+    "missMin": "5",
+    "chaseUp": "fib",
+    "ambushEnabled": false,
+    "ambushMode": "lose",
+    "ambushPeriods": "5",
+    "ambushChaseWin": false
+  }
+}

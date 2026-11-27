@@ -1,0 +1,63 @@
+{
+  "enabled": false,
+  "perBet": 100.0,
+  "groups": {
+    "bs": {
+      "enabled": true,
+      "mode": "kill",
+      "picks": [
+        "大"
+      ],
+      "algo": "cold"
+    },
+    "oe": {
+      "enabled": true,
+      "mode": "kill",
+      "picks": [],
+      "algo": "cold"
+    },
+    "combo": {
+      "enabled": true,
+      "mode": "kill",
+      "picks": [
+        "大单",
+        "大双",
+        "小单",
+        "小双"
+      ],
+      "algo": "streak"
+    }
+  },
+  "chase": {
+    "enabled": true,
+    "factor": 2.0,
+    "maxLevel": 5,
+    "maxStake": 0.0,
+    "resetOnHit": true
+  },
+  "state": {
+    "status": "manual_stopped",
+    "level": 0,
+    "bets": 3,
+    "lose": 0,
+    "totalBet": 1500.0,
+    "profit": 490.0,
+    "histProfit": 490.0,
+    "hits": 3,
+    "lastBet": null,
+    "lastResult": {
+      "issue": "3492017",
+      "sum": 9,
+      "win": true,
+      "hit": [
+        "小单"
+      ],
+      "profit": 200.0,
+      "ts": 1791555330,
+      "level": 0,
+      "betText": "大/100 双/100 大双/100 小单/100 小双/100",
+      "amount": 500.0
+    },
+    "startedAt": 1791544622
+  }
+}

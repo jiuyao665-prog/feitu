@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>注册 · 419FT 控制台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <a class="brand brand-lg" href="login.html">
+        <img class="brand-logo dk" src="assets/img/logo-mono-light.png" alt="419FT">
+        <img class="brand-logo lt" src="assets/img/logo-mono-dark.png" alt="419FT">
+      </a>
+
+      <div class="eyebrow">CREATE ACCOUNT</div>
+      <h1>注册账号</h1>
+      <p class="sub">注册成功后自动登录。</p>
+
+      <div class="alert" id="err" hidden></div>
+
+      <form id="reg-form">
+        <label for="username">账号</label>
+        <input id="username" maxlength="80" placeholder="4-30 位字母数字" required>
+
+        <label for="password">密码</label>
+        <input id="password" type="password" maxlength="128" placeholder="至少 8 位" required>
+
+        <label for="password2">确认密码</label>
+        <input id="password2" type="password" maxlength="128" placeholder="再次输入密码" required>
+        <label for="captcha">人机验证</label>
+        <div class="cap-row">
+          <input id="captcha" maxlength="8" placeholder="输入图中字符" autocomplete="off"
+                 spellcheck="false" inputmode="text" required>
+          <img id="cap-img" class="cap-img" alt="点击刷新" title="点击换一张">
+        </div>
+        <p class="cap-hint">看不清？点图片换一张</p>
+        <button class="btn primary block" type="submit">提交注册</button>
+      </form>
+
+      <div class="auth-foot">已有账号？<a href="login.html">返回登录</a></div>
+      <p class="muted-small">用户名注册后永久保存，不可修改。</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/mock.js"></script>
+  <script>
+  (function () {
+    var capToken = '';
+    var capImg = document.getElementById('cap-img');
+
+    /* 【mk449】拉一张新验证码。答案只在服务端，这里只拿到 token + 图片 */
+    function refreshCaptcha() {
+      var inp = document.getElementById('captcha');
+      if (inp) inp.value = '';
+      capImg.style.opacity = '0.4';
+      request('/auth/captcha').then(function (res) {
+        capImg.style.opacity = '1';
+        var d = (res && res.data) || {};
+        if (d.token && d.img) {
+          capToken = d.token;
+          capImg.src = d.img;
+        } else {
+          capToken = '';
+          capImg.alt = '获取失败，点击重试';
+        }
+      }).catch(function () {
+        capImg.style.opacity = '1';
+        capToken = '';
+      });
+    }
+
+    capImg.addEventListener('click', refreshCaptcha);
+    refreshCaptcha();
+
+    document.getElementById('reg-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('err');
+      err.hidden = true;
+      var un = document.getElementById('username').value.trim();
+      var pw = document.getElementById('password').value;
+      var pw2 = document.getElementById('password2').value;
+      var cap = document.getElementById('captcha').value.trim();
+      if (!un || un.length < 3) { err.textContent = '账号至少 3 位'; err.hidden = false; return; }
+      if (pw.length < 8) { err.textContent = '密码至少 8 位'; err.hidden = false; return; }
+      if (pw !== pw2) { err.textContent = '两次输入的密码不一致'; err.hidden = false; return; }
+      if (!capToken) { err.textContent = '验证码未加载，请点图片刷新'; err.hidden = false; return; }
+      if (!cap) { err.textContent = '请输入图片中的字符'; err.hidden = false; return; }
+
+      var btn = document.querySelector('#reg-form button[type=submit]');
+      btn.disabled = true;
+      request('/auth/register', {
+        method: 'POST',
+        body: { username: un, password: pw, captchaToken: capToken, captchaCode: cap }
+      }).then(function (res) {
+        btn.disabled = false;
+        if (res && res.ok) {
+          toast('注册成功，正在跳转…');
+          setTimeout(function () { location.href = 'index.html'; }, 600);
+        } else {
+          err.textContent = (res && res.error) || '注册失败';
+          err.hidden = false;
+          /* 验证码只能用一次，无论成败都要换一张 */
+          refreshCaptcha();
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        err.textContent = '网络错误，请重试';
+        err.hidden = false;
+        refreshCaptcha();
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

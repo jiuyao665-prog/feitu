@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>419FT 控制台</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style-v503.css?v=1794723054">
+
+  <script>
+  /* 【mk381】缓存自检：app.js / style.css 更新后，若页面仍在用旧缓存版，
+     这里强制刷新一次（只刷一次，避免死循环）。 */
+  (function () {
+    var WANT = "1794810000";
+    try {
+      var KEY = "n28-asset-ver";
+      var seen = localStorage.getItem(KEY);
+      if (seen !== WANT) {
+        localStorage.setItem(KEY, WANT);
+        var u = location.href.replace(/[?&]v=\d+/, "");
+        u += (u.indexOf("?") < 0 ? "?" : "&") + "v=" + WANT;
+        location.replace(u);
+        return;
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <noscript>本控制台需要启用 JavaScript。</noscript>
+  <script src="assets/cc_list-v1794799154.js?v=1794799154"></script>
+  <script src="assets/sel-v1794799154.js?v=1794799154"></script>
+<script src="assets/mock-v1794799154.js?v=1794799154"></script>
+  <script src="assets/app-v1794810000.js?v=1794810000"></script>
+  <script src="assets/admin-v1794799154.js?v=1794799154"></script>
+</body>
+</html>

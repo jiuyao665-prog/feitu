@@ -1,0 +1,124 @@
+{
+  "engine_running": false,
+  "engine_started_at": null,
+  "strategies": {
+    "regular": false,
+    "chase": false,
+    "algorithm": false,
+    "dragon": false,
+    "miss": false
+  },
+  "core_strategy": {
+    "id": "martingale_7code",
+    "enabled": false,
+    "mode": "digit",
+    "cover": 7,
+    "baseBet": 2000,
+    "levels": [
+      2000,
+      7000,
+      25800,
+      95000,
+      360000
+    ],
+    "positions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "tokenStyle": "raw",
+    "exclude": {
+      "A": [
+        0,
+        1,
+        9
+      ],
+      "B": [
+        0,
+        8,
+        9
+      ],
+      "C": [
+        0,
+        6,
+        9
+      ]
+    },
+    "maxLossStreak": 5,
+    "state": {},
+    "lastBet": null,
+    "bsLine": {
+      "enabled": false,
+      "note": "大小单双 ×2 线未接入本执行器（该玩法在 5 玩法配置里），当前只跑 A 位 9 码线。"
+    }
+  },
+  "user": {
+    "username": "admin",
+    "password": "admin123",
+    "vip_expire": "2026-12-31",
+    "balance": 0.0
+  },
+  "records": [
+    {
+      "issue": "3492011",
+      "text": "和值22",
+      "amount": 14000.0,
+      "actual": "22",
+      "status": "win",
+      "profit": 2000.0,
+      "ts": 1791554044,
+      "sum": 22,
+      "dir": "",
+      "oe": "",
+      "core": "chase"
+    },
+    {
+      "issue": "",
+      "text": "马丁 小双",
+      "amount": null,
+      "actual": "小双",
+      "status": "win",
+      "profit": -2800.0,
+      "ts": 1791554464,
+      "sum": 10,
+      "dir": "",
+      "oe": "",
+      "core": "martingale_7code"
+    },
+    {
+      "issue": "3492013",
+      "text": "A0 2000 A1 2000 A2 2000 A6 2000 A7 2000 A8 2000 A9 2000 B0 2000 B1 2000 B2 2000 B5 2000 B6 2000 B8 2000 B9 2000 C1 2000 C3 2000 C5 2000 C6 2000 C7 2000 C8 2000 C9 2000",
+      "amount": 42000.0,
+      "actual": "小双",
+      "status": "lose",
+      "profit": -42000.0,
+      "ts": 1791554464,
+      "sum": 10,
+      "dir": "小",
+      "oe": "双"
+    }
+  ],
+  "windows": [
+    {
+      "id": 1,
+      "title": "https://t.me/hxjsnjdks",
+      "name": "https://t.me/hxjsnjdks",
+      "username": "https://t.me/hxjsnjdks",
+      "kind": "",
+      "enabled": true,
+      "is_main": true
+    }
+  ],
+  "current_issue": {
+    "qishu": "3492026",
+    "time": "10-09 22:45:30",
+    "num1": "0",
+    "num2": "8",
+    "num3": "9",
+    "color": 1,
+    "sum": "17",
+    "next": 1791557340
+  },
+  "tg_bound_at": null,
+  "tg_last_login": null
+}
